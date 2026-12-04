@@ -138,9 +138,10 @@ function tool_abconfig_after_config() {
         foreach ($commandarray as $shortname => $command) {
             tool_abconfig_execute_command_array($command, $shortname);
         }
-    } catch (Exception $e) {        // @codingStandardsIgnoreStart
-        // Catch exceptions from stuff not existing during installation process, fail silently
-    }                               // @codingStandardsIgnoreEnd
+    } catch (Exception $e) {
+        // Experiments may be unavailable during installation.
+        return null;
+    }
 }
 
 /**
@@ -232,9 +233,10 @@ function tool_abconfig_before_session_start() {
         foreach ($commandarray as $shortname => $command) {
             tool_abconfig_execute_command_array($command, $shortname);
         }
-    } catch (Exception $e) {        // @codingStandardsIgnoreStart
-        // Catch exceptions from stuff not existing during installation process, fail silently
-    }                               // @codingStandardsIgnoreEnd
+    } catch (Exception $e) {
+        // Experiments may be unavailable during installation.
+        return null;
+    }
 }
 
 /**
@@ -369,8 +371,7 @@ function tool_abconfig_execute_command_array($commandsencoded, $shortname, $js =
                 $CFG->config_php_settings[$commandarray[1]] = $commandarray[2];
                 $CFG->tool_abconfig_overrides[$commandarray[1]] = $shortname;
             } else {
-                // Debugging shouldn't be used before sessions are loaded.
-                // @codingStandardsIgnoreLine
+                // phpcs:ignore moodle.PHP.ForbiddenFunctions.FoundWithAlternative -- The session may not have started yet.
                 error_log("abconfig: Can't override \$CFG->{$commandarray[1]} because already set in config.php!");
             }
         }
@@ -388,8 +389,7 @@ function tool_abconfig_execute_command_array($commandsencoded, $shortname, $js =
                 $CFG->forced_plugin_settings[$commandarray[1]][$commandarray[2]] = $commandarray[3];
                 $CFG->tool_abconfig_overrides[$commandarray[1]][$commandarray[2]] = $shortname;
             } else {
-                // Debugging shouldn't be used before sessions are loaded.
-                // @codingStandardsIgnoreLine
+                // phpcs:ignore moodle.PHP.ForbiddenFunctions.FoundWithAlternative -- The session may not have started yet.
                 error_log("abconfig: Can't override \$CFG->forced_plugin_settings['$commandarray[1]']['$commandarray[2]'] " .
                     "because already set in config.php!");
             }
@@ -402,8 +402,8 @@ function tool_abconfig_execute_command_array($commandsencoded, $shortname, $js =
         if ($command == 'error_log') {
             // Check for error logs.
             $commandarray = explode(',', $commandstring, 2);
-            // Must ignore coding standards as typically error_log is not allowed.
-            error_log($commandarray[1]); // @codingStandardsIgnoreLine
+            // phpcs:ignore moodle.PHP.ForbiddenFunctions.FoundWithAlternative -- This command writes to the server error log.
+            error_log($commandarray[1]);
         }
         if ($command == 'js_header') {
             // Check for JS header scripts.
