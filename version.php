@@ -25,8 +25,8 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$plugin->version   = 2026011304;      // The current plugin version (Date: YYYYMMDDXX).
-$plugin->release   = 2026011304;      // Same as version.
+$plugin->version   = 2026011305;      // The current plugin version (Date: YYYYMMDDXX).
+$plugin->release   = 2026011305;      // Same as version.
 $plugin->requires  = 2025041400;
 $plugin->supported = [500, 503];       // Available as of Moodle 5.0 or later.
 $plugin->component = "tool_abconfig";
